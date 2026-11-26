@@ -1,4 +1,4 @@
-namespace QuanLyNhaHang;
+namespace QuanLyQuanCafe;
 
 partial class FrmNhanVien
 {
@@ -286,7 +286,7 @@ partial class FrmNhanVien
         controlTuDong10.DataPropertyName = "tendangnhap";
         controlTuDong10.HeaderText = "Tên đăng nhập";
         controlTuDong11.Name = "vaitro";
-        controlTuDong11.DataPropertyName = "vaitro";
+        controlTuDong11.DataPropertyName = "VaiTroHienThi";
         controlTuDong11.HeaderText = "Vai trò";
         dgvDuLieu.Columns.AddRange(new DataGridViewColumn[] { controlTuDong7, controlTuDong8, controlTuDong9, controlTuDong10, controlTuDong11 });
         dgvDuLieu.AllowUserToAddRows = false;
@@ -372,7 +372,7 @@ partial class FrmNhanVien
         MinimumSize = new Size(1000, 730);
         Name = "FrmNhanVien";
         StartPosition = FormStartPosition.CenterParent;
-        Text = "Nhân viên • Bếp Nhà";
+        Text = "Nhân viên • Quán Cafe";
         Load += Form_Load;
         Shown += Form_Shown;
         trai.ResumeLayout(false);

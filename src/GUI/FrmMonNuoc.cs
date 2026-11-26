@@ -1,6 +1,6 @@
-using QuanLyNhaHang.BUS;
-using System.Data;
-namespace QuanLyNhaHang;
+using QuanLyQuanCafe.BUS;
+using QuanLyQuanCafe.Entities;
+namespace QuanLyQuanCafe;
 
 public partial class FrmMonNuoc : Form
 {
@@ -40,13 +40,13 @@ public partial class FrmMonNuoc : Form
     private void dgvDuLieu_SelectionChanged(object sender, EventArgs e)
     {
         if (dgvDuLieu.SelectedRows.Count==0) return;
-        DataGridViewRow dong=dgvDuLieu.SelectedRows[0];
-        maDangChon=Convert.ToInt32(dong.Cells["mamon"].Value);
-        txttenmon.Text=dong.Cells["tenmon"].Value.ToString();
-        txtloai.Text=dong.Cells["loai"].Value.ToString();
-        txtdonvi.Text=dong.Cells["donvi"].Value.ToString();
-        txtgia.Value=Convert.ToDecimal(dong.Cells["gia"].Value);
-        txtTon.Value=Convert.ToInt32(dong.Cells["soluongton"].Value);
+        if (dgvDuLieu.SelectedRows[0].DataBoundItem is not MonNuoc mon) return;
+        maDangChon=mon.MaMon;
+        txttenmon.Text=mon.TenMon;
+        txtloai.Text=mon.LoaiHienThi;
+        txtdonvi.Text=mon.DonVi;
+        txtgia.Value=mon.Gia;
+        txtTon.Value=mon.SoLuongTon;
     }
 
     private void btnThem_Click(object sender, EventArgs e)

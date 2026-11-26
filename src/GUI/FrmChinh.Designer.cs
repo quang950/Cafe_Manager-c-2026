@@ -1,4 +1,4 @@
-namespace QuanLyNhaHang;
+namespace QuanLyQuanCafe;
 
 partial class FrmChinh
 {
@@ -74,7 +74,7 @@ partial class FrmChinh
         controlTuDong1.Name = "controlTuDong1";
         controlTuDong1.Size = new Size(198, 80);
         controlTuDong1.TabIndex = 0;
-        controlTuDong1.Text = " NKDTrung\r\nRestaurant";
+        controlTuDong1.Text = " NKDTrung\r\n  Coffee";
         controlTuDong1.UseMnemonic = false;
         // 
         // btnHoaDon
@@ -244,7 +244,7 @@ partial class FrmChinh
         chao.Name = "chao";
         chao.Size = new Size(362, 47);
         chao.TabIndex = 0;
-        chao.Text = "Tổng quan nhà hàng";
+        chao.Text = "Tổng quan quán cà phê";
         chao.UseMnemonic = false;
         // 
         // phu
@@ -315,7 +315,7 @@ partial class FrmChinh
         MinimumSize = new Size(1176, 750);
         Name = "FrmChinh";
         StartPosition = FormStartPosition.CenterParent;
-        Text = "Bếp Nhà • Quản lý nhà hàng";
+        Text = "Quản lý quán cà phê";
         Activated += FrmChinh_Activated;
         menu.ResumeLayout(false);
         menu.PerformLayout();

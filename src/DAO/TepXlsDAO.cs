@@ -2,7 +2,7 @@ using System.Data;
 using System.Globalization;
 using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
-namespace QuanLyNhaHang.DAO;
+namespace QuanLyQuanCafe.DAO;
 
 public static class TepXlsDAO
 {

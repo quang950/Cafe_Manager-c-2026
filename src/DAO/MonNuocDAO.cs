@@ -1,48 +1,69 @@
 using System.Data;
-namespace QuanLyNhaHang.DAO;
+using QuanLyQuanCafe.Entities;
+namespace QuanLyQuanCafe.DAO;
 
 public class MonNuocDAO
 {
     private MyConnection ketNoi;
-    public MonNuocDAO(MyConnection ketNoi) { this.ketNoi=ketNoi; }
+    public MonNuocDAO(MyConnection ketNoi) { this.ketNoi = ketNoi; }
 
-    public DataTable DanhSach()
+    private static MonNuoc DocDong(DataRow r)
     {
-        return ketNoi.Doc("SELECT mamon,tenmon,loai,donvi,gia,soluongton FROM monnuoc ORDER BY mamon");
+        return new MonNuoc(
+            Convert.ToInt32(r["mamon"]),
+            r["tenmon"].ToString(),
+            LoaiMonHelper.FromString(r["loai"].ToString()),
+            r["donvi"].ToString(),
+            Convert.ToInt64(r["gia"]),
+            Convert.ToInt32(r["soluongton"]));
     }
 
-    public DataTable GoiMon()
+    public List<MonNuoc> DanhSach()
     {
-        return ketNoi.Doc("SELECT mamon,CONCAT(tenmon,' · ',gia,' đ / ',donvi,' · tồn: ',soluongton) AS hienthi FROM monnuoc ORDER BY tenmon");
+        DataTable bang = ketNoi.Doc("SELECT mamon,tenmon,loai,donvi,gia,soluongton FROM monnuoc ORDER BY mamon");
+        var ketQua = new List<MonNuoc>(bang.Rows.Count);
+        for (int i = 0; i < bang.Rows.Count; i++) ketQua.Add(DocDong(bang.Rows[i]));
+        return ketQua;
     }
 
-    public DataTable NhapHang()
+    public List<MonNuoc> DanhSachTheoTen()
     {
-        return ketNoi.Doc("SELECT mamon,tenmon,CONCAT(tenmon,' · tồn: ',soluongton,' ',donvi) AS hienthi FROM monnuoc ORDER BY tenmon");
+        DataTable bang = ketNoi.Doc("SELECT mamon,tenmon,loai,donvi,gia,soluongton FROM monnuoc ORDER BY tenmon");
+        var ketQua = new List<MonNuoc>(bang.Rows.Count);
+        for (int i = 0; i < bang.Rows.Count; i++) ketQua.Add(DocDong(bang.Rows[i]));
+        return ketQua;
     }
 
-    public DataTable Khoa(int ma)
+    public MonNuoc KhoaVaLay(int ma)
     {
-        return ketNoi.Doc("SELECT mamon,tenmon,gia,soluongton FROM monnuoc WHERE mamon=@ma FOR UPDATE", new string[] {"@ma"}, new object[] {ma});
+        DataTable bang = ketNoi.Doc("SELECT mamon,tenmon,loai,donvi,gia,soluongton FROM monnuoc WHERE mamon=@ma FOR UPDATE",
+            new string[] { "@ma" }, new object[] { ma });
+        return bang.Rows.Count == 0 ? null : DocDong(bang.Rows[0]);
     }
 
-    public void CapNhatTon(int ma,int ton)
+    public void CapNhatTon(MonNuoc mon)
     {
-        ketNoi.Ghi("UPDATE monnuoc SET soluongton=@ton WHERE mamon=@ma", new string[] {"@ma","@ton"}, new object[] {ma,ton});
+        ketNoi.Ghi("UPDATE monnuoc SET soluongton=@ton WHERE mamon=@ma",
+            new string[] { "@ma", "@ton" }, new object[] { mon.MaMon, mon.SoLuongTon });
     }
 
-    public void Them(string ten,string loai,string donvi,int gia)
+    public void Them(MonNuoc mon)
     {
-        ketNoi.Ghi("INSERT INTO monnuoc (tenmon,loai,donvi,gia) VALUES (@ten,@loai,@donvi,@gia)", new string[] {"@ten","@loai","@donvi","@gia"}, new object[] {ten,loai,donvi,gia});
+        ketNoi.Ghi("INSERT INTO monnuoc (tenmon,loai,donvi,gia) VALUES (@ten,@loai,@donvi,@gia)",
+            new string[] { "@ten", "@loai", "@donvi", "@gia" },
+            new object[] { mon.TenMon, mon.Loai.ToDbString(), mon.DonVi, (int)mon.Gia });
+        mon.MaMon = ketNoi.MaVuaThem;
     }
 
-    public int Sua(int ma,string ten,string loai,string donvi,int gia)
+    public int Sua(MonNuoc mon)
     {
-        return ketNoi.Ghi("UPDATE monnuoc SET tenmon=@ten,loai=@loai,donvi=@donvi,gia=@gia WHERE mamon=@ma", new string[] {"@ma","@ten","@loai","@donvi","@gia"}, new object[] {ma,ten,loai,donvi,gia});
+        return ketNoi.Ghi("UPDATE monnuoc SET tenmon=@ten,loai=@loai,donvi=@donvi,gia=@gia WHERE mamon=@ma",
+            new string[] { "@ma", "@ten", "@loai", "@donvi", "@gia" },
+            new object[] { mon.MaMon, mon.TenMon, mon.Loai.ToDbString(), mon.DonVi, (int)mon.Gia });
     }
 
     public int Xoa(int ma)
     {
-        return ketNoi.Ghi("DELETE FROM monnuoc WHERE mamon=@ma", new string[] {"@ma"}, new object[] {ma});
+        return ketNoi.Ghi("DELETE FROM monnuoc WHERE mamon=@ma", new string[] { "@ma" }, new object[] { ma });
     }
 }

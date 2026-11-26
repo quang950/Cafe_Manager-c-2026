@@ -1,4 +1,4 @@
-namespace QuanLyNhaHang;
+namespace QuanLyQuanCafe;
 
 partial class FrmBan
 {
@@ -296,7 +296,7 @@ partial class FrmBan
         MinimumSize = new Size(1000, 730);
         Name = "FrmBan";
         StartPosition = FormStartPosition.CenterParent;
-        Text = "Quản lý bàn • Bếp Nhà";
+        Text = "Quản lý bàn • Quán Cafe";
         Load += Form_Load;
         Shown += Form_Shown;
         trai.ResumeLayout(false);

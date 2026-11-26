@@ -1,4 +1,4 @@
-namespace QuanLyNhaHang;
+namespace QuanLyQuanCafe;
 partial class FrmTepXls
 {
     private System.ComponentModel.IContainer components=null;

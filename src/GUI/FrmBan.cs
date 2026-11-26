@@ -1,6 +1,6 @@
-using QuanLyNhaHang.BUS;
-using System.Data;
-namespace QuanLyNhaHang;
+using QuanLyQuanCafe.BUS;
+using QuanLyQuanCafe.Entities;
+namespace QuanLyQuanCafe;
 
 public partial class FrmBan : Form
 {
@@ -37,10 +37,10 @@ public partial class FrmBan : Form
     private void dgvDuLieu_SelectionChanged(object sender, EventArgs e)
     {
         if (dgvDuLieu.SelectedRows.Count==0) return;
-        DataGridViewRow dong=dgvDuLieu.SelectedRows[0];
-        maDangChon=Convert.ToInt32(dong.Cells["maban"].Value);
-        txttenban.Text=dong.Cells["tenban"].Value.ToString();
-        txtsocho.Value=Convert.ToDecimal(dong.Cells["socho"].Value);
+        if (dgvDuLieu.SelectedRows[0].DataBoundItem is not Ban ban) return;
+        maDangChon=ban.MaBan;
+        txttenban.Text=ban.TenBan;
+        txtsocho.Value=ban.SoCho;
     }
 
     private void btnThem_Click(object sender, EventArgs e)

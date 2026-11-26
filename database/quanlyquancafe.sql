@@ -1,7 +1,7 @@
 -- Chạy nguyên file trong MySQL Workbench. Script không xóa database/bảng hiện có.
 -- Dữ liệu mẫu chỉ được thêm nếu mã tương ứng chưa tồn tại (không ghi đè dữ liệu đã sửa).
-CREATE DATABASE IF NOT EXISTS quanlynhahang CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE quanlynhahang;
+CREATE DATABASE IF NOT EXISTS quanlyquancafe CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE quanlyquancafe;
 CREATE TABLE IF NOT EXISTS nhanvien (
     manv INT PRIMARY KEY AUTO_INCREMENT,
     hoten VARCHAR(100) NOT NULL,
@@ -85,21 +85,21 @@ INSERT INTO nhanvien (manv,hoten,sdt,tendangnhap,matkhau,vaitro)
 SELECT 2,'Trần Thu Ngân','0912345678','nv01','UUxOSHN0YWZmU2FsdDAwMSE=:ljeOlB0K0dWnUzyNBUrAXGvxI4rW4OQ5rj1ewSYJMMc=','Nhân viên'
 WHERE NOT EXISTS (SELECT 1 FROM nhanvien WHERE manv=2 OR tendangnhap='nv01');
 INSERT IGNORE INTO monnuoc (mamon,tenmon,loai,donvi,gia) VALUES
-(1,'Cơm chiên hải sản','Món ăn','Đĩa',65000),
-(2,'Bò lúc lắc','Món ăn','Đĩa',95000),
-(3,'Gà chiên nước mắm','Món ăn','Đĩa',85000),
-(4,'Canh chua cá','Món ăn','Tô',75000),
-(5,'Rau muống xào tỏi','Món ăn','Đĩa',35000),
+(1,'Bánh Tiramisu','Món ăn','Phần',45000),
+(2,'Bánh Croissant bơ tỏi','Món ăn','Cái',35000),
+(3,'Bánh flan caramel','Món ăn','Phần',25000),
+(4,'Bánh bông lan trứng muối','Món ăn','Phần',40000),
+(5,'Bánh mousse chanh dây','Món ăn','Phần',45000),
 (6,'Trà đào','Nước uống','Ly',25000),
 (7,'Nước suối','Nước uống','Chai',12000),
 (8,'Coca Cola','Nước uống','Lon',20000);
 INSERT IGNORE INTO ban VALUES (1,'Bàn 01',4),(2,'Bàn 02',4),(3,'Bàn 03',6),(4,'Bàn 04',6),(5,'Bàn 05',8),(6,'Bàn 06',2);
 INSERT IGNORE INTO nhacungcap VALUES
-(1,'Thực phẩm An Nhiên','0281234567','12 Nguyễn Trãi, TP.HCM'),
+(1,'Cà phê rang xay An Nhiên','0281234567','12 Nguyễn Trãi, TP.HCM'),
 (2,'Đồ uống Minh Phát','0287654321','45 Lê Lợi, TP.HCM');
 -- Hóa đơn cũ trước khi theo dõi tồn kho. Không trừ tồn hồi tố.
 INSERT IGNORE INTO hoadon (mahd,maban,manv,ngaylap,ngaythanhtoan,trangthai,tongtien)
-VALUES (1,1,1,CURRENT_DATE + INTERVAL 10 HOUR,CURRENT_DATE + INTERVAL 11 HOUR,'Đã thanh toán',180000);
-INSERT IGNORE INTO chitiethoadon VALUES (1,1,2,65000),(1,6,2,25000);
+VALUES (1,1,1,CURRENT_DATE + INTERVAL 10 HOUR,CURRENT_DATE + INTERVAL 11 HOUR,'Đã thanh toán',140000);
+INSERT IGNORE INTO chitiethoadon VALUES (1,1,2,45000),(1,6,2,25000);
 
 -- Cài mới: tiếp tục chạy 02_DuLieuMau.sql để có 20 món/nước, 5 NCC, 100 hóa đơn mẫu.

@@ -1,6 +1,6 @@
 using System.Data;
-using QuanLyNhaHang.BUS;
-namespace QuanLyNhaHang;
+using QuanLyQuanCafe.BUS;
+namespace QuanLyQuanCafe;
 public partial class FrmTepXls : Form
 {
     private DataTable xemTruoc;

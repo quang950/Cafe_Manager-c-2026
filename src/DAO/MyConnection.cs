@@ -1,11 +1,11 @@
 using System.Data;
 using MySql.Data.MySqlClient;
-namespace QuanLyNhaHang.DAO;
+namespace QuanLyQuanCafe.DAO;
 
 // Chỉ lớp DAO biết MySQL. BUS dùng đối tượng này để giữ cùng một transaction.
 public sealed class MyConnection : IDisposable
 {
-    public static string ChuoiKetNoi = "Server=localhost;Port=3306;Database=quanlynhahang;Uid=root;Pwd=123456;CharSet=utf8mb4;SslMode=Preferred;";
+    public static string ChuoiKetNoi = "Server=localhost;Port=3306;Database=quanlyquancafe;Uid=root;Pwd=123456;CharSet=utf8mb4;SslMode=Preferred;";
     private MySqlConnection ketNoi;
     private MySqlTransaction giaoDich;
     public int MaVuaThem { get; private set; }

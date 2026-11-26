@@ -4,5 +4,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
   </PropertyGroup>
-  <ItemGroup><PackageReference Include="MySql.Data" Version="26.7.0" /><PackageReference Include="NPOI" Version="2.7.4" /><PackageReference Include="PDFsharp" Version="6.2.0" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DAO\QuanLyQuanCafe.DAO.csproj" />
+    <ProjectReference Include="..\Entities\QuanLyQuanCafe.Entities.csproj" />
+  </ItemGroup>
 </Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Entities\QuanLyQuanCafe.Entities.csproj" />
+  </ItemGroup>
+  <ItemGroup><PackageReference Include="MySql.Data" Version="26.7.0" /><PackageReference Include="NPOI" Version="2.7.4" /><PackageReference Include="PDFsharp" Version="6.2.0" /></ItemGroup>
+</Project>

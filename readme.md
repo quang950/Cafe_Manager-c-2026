@@ -1,3 +1,3 @@
-# lệnh chạy project
+# Lệnh chạy project (Windows Forms)
 
-dotnet run --project src\WebApi\QuanLyNhaHang.WebApi.csproj
+dotnet run --project src\GUI\QuanLyQuanCafe.GUI.csproj

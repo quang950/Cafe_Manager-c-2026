@@ -1,6 +1,6 @@
-using QuanLyNhaHang.BUS;
-using System.Data;
-namespace QuanLyNhaHang;
+using QuanLyQuanCafe.BUS;
+using QuanLyQuanCafe.Entities;
+namespace QuanLyQuanCafe;
 
 public partial class FrmNhaCungCap : Form
 {
@@ -38,11 +38,11 @@ public partial class FrmNhaCungCap : Form
     private void dgvDuLieu_SelectionChanged(object sender, EventArgs e)
     {
         if (dgvDuLieu.SelectedRows.Count==0) return;
-        DataGridViewRow dong=dgvDuLieu.SelectedRows[0];
-        maDangChon=Convert.ToInt32(dong.Cells["mancc"].Value);
-        txttenncc.Text=dong.Cells["tenncc"].Value.ToString();
-        txtsdt.Text=dong.Cells["sdt"].Value.ToString();
-        txtdiachi.Text=dong.Cells["diachi"].Value.ToString();
+        if (dgvDuLieu.SelectedRows[0].DataBoundItem is not NhaCungCap ncc) return;
+        maDangChon=ncc.MaNCC;
+        txttenncc.Text=ncc.TenNCC;
+        txtsdt.Text=ncc.Sdt;
+        txtdiachi.Text=ncc.DiaChi;
     }
 
     private void btnThem_Click(object sender, EventArgs e)

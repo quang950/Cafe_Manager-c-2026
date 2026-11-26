@@ -1,31 +1,53 @@
 # .NET / Visual Studio build outputs
-bin/
-obj/
+[Bb]in/
+[Oo]bj/
 out/
+publish/
 TestResults/
+*.dll
+*.exe
+*.pdb
+*.cache
 
-# Visual Studio cache & user-specific files
+# Visual Studio / Rider / IDE cache & user-specific files
 .vs/
+.idea/
+.vscode/
 *.user
+*.csproj.user
 *.suo
 *.userosscache
 *.sln.docstates
 *.userprefs
-
-# VS Code
-.vscode/
 
 # NuGet
 *.nupkg
 *.snupkg
 packages/
 
-# Database local backups
+# Database local backups & dumps
 database/backups/
+*.bak
+*.dump
 
-# Logs & temp files
+# Exported reports / Excel test outputs
+*.pdf
+*.xls
+*.xlsx
+
+# Personal study notes / scratch files
+DAO_BUS_ArrayList.html
+
+# Logs, temp & lock files
 *.log
 *.tmp
+*.swp
+~$*
+
+# Local environment / secrets
+.env
+*.env
+appsettings.Development.json
 
 # OS files
 Thumbs.db

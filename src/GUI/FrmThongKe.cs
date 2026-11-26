@@ -1,6 +1,6 @@
-using QuanLyNhaHang.BUS;
+using QuanLyQuanCafe.BUS;
 using System.Data;
-namespace QuanLyNhaHang;
+namespace QuanLyQuanCafe;
 public partial class FrmThongKe : Form
 {
     public FrmThongKe()

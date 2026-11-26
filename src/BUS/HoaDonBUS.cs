@@ -1,142 +1,158 @@
-using System.Collections;
-using System.Data;
-using QuanLyNhaHang.DAO;
-namespace QuanLyNhaHang.BUS;
+using QuanLyQuanCafe.DAO;
+using QuanLyQuanCafe.Entities;
+namespace QuanLyQuanCafe.BUS;
 
 public static class HoaDonBUS
 {
-    public static DataTable DanhSach(string tim)
+    public static List<HoaDon> DanhSach(string tim)
     {
         NhanVienBUS.YeuCauDangNhap();
-        using (MyConnection kn=new MyConnection())
+        using (MyConnection kn = new MyConnection())
         {
-            DataTable bang=new HoaDonDAO(kn).DanhSach();
-            ArrayList danhSach=new ArrayList();
-            for (int i=0;i<bang.Rows.Count;i++) danhSach.Add(bang.Rows[i]);
-            DataTable ketQua=bang.Clone();
-            string tuKhoa=tim.Trim().ToLowerInvariant();
-            string[] cotTim=new string[] {"mahd","tenban","hoten","trangthai" };
-            for (int i=0;i<danhSach.Count;i++)
-            {
-                DataRow dong=(DataRow)danhSach[i];
-                bool timThay=false;
-                for (int j=0;j<cotTim.Length;j++)
-                    if (dong[cotTim[j]].ToString().ToLowerInvariant().Contains(tuKhoa)) { timThay=true; break; }
-                if (timThay) ketQua.ImportRow(dong);
-            }
-            return ketQua;
+            List<HoaDon> tatCa = new HoaDonDAO(kn).DanhSach();
+            string tuKhoa = (tim ?? "").Trim().ToLowerInvariant();
+            if (tuKhoa == "") return tatCa;
+            return tatCa.FindAll(h =>
+                h.MaHD.ToString().Contains(tuKhoa) ||
+                h.TenBan.ToLowerInvariant().Contains(tuKhoa) ||
+                h.HoTen.ToLowerInvariant().Contains(tuKhoa) ||
+                h.TrangThaiHienThi.ToLowerInvariant().Contains(tuKhoa));
         }
     }
-    public static DataTable ThongTin(int ma)
+
+    public static HoaDon ThongTin(int ma)
     {
         NhanVienBUS.YeuCauDangNhap();
-        using (MyConnection kn=new MyConnection()) return new HoaDonDAO(kn).ThongTin(ma);
+        using (MyConnection kn = new MyConnection()) return new HoaDonDAO(kn).ThongTin(ma);
     }
-    public static DataTable ChiTiet(int ma)
+
+    public static List<ChiTietHoaDon> ChiTiet(int ma)
     {
         NhanVienBUS.YeuCauDangNhap();
-        using (MyConnection kn=new MyConnection()) return new HoaDonDAO(kn).ChiTiet(ma);
+        using (MyConnection kn = new MyConnection()) return new HoaDonDAO(kn).ChiTiet(ma);
     }
-    private static void KiemTraDangMo(HoaDonDAO dao,int ma)
+
+    private static HoaDon KiemTraDangMo(HoaDonDAO dao, int ma)
     {
-        DataTable hd=dao.Khoa(ma);
-        if (hd.Rows.Count==0 || hd.Rows[0]["trangthai"].ToString()!="Chưa thanh toán")
+        HoaDon hd = dao.KhoaVaLay(ma);
+        if (hd == null || !hd.DangMo())
             throw new InvalidOperationException("Hóa đơn đã thanh toán hoặc không còn tồn tại.");
+        return hd;
     }
+
     public static int MoBan(int ban)
     {
         NhanVienBUS.YeuCauDangNhap();
-        if (ban<=0) throw new InvalidOperationException("Chọn bàn trước khi mở hóa đơn.");
-        using (MyConnection kn=new MyConnection())
+        if (ban <= 0) throw new InvalidOperationException("Chọn bàn trước khi mở hóa đơn.");
+        using (MyConnection kn = new MyConnection())
         {
             kn.BatDauGiaoDich();
-            HoaDonDAO hd=new HoaDonDAO(kn);
-            if (new BanDAO(kn).Khoa(ban).Rows.Count==0) throw new InvalidOperationException("Bàn không còn tồn tại.");
-            if (hd.DemDangMo(ban,0)>0) throw new InvalidOperationException("Bàn đang phục vụ. Hãy chọn hóa đơn hiện có.");
-            int ma=hd.Tao(ban,NhanVienBUS.MaNhanVien);
-            kn.ChapNhanGiaoDich(); return ma;
+            HoaDonDAO hd = new HoaDonDAO(kn);
+            if (new BanDAO(kn).KhoaVaLay(ban) == null) throw new InvalidOperationException("Bàn không còn tồn tại.");
+            if (hd.DemDangMo(ban, 0) > 0) throw new InvalidOperationException("Bàn đang phục vụ. Hãy chọn hóa đơn hiện có.");
+            int ma = hd.Tao(ban, NhanVienBUS.MaNhanVien);
+            kn.ChapNhanGiaoDich();
+            return ma;
         }
     }
-    public static void SuaBan(int ma,int ban)
+
+    public static void SuaBan(int ma, int ban)
     {
         NhanVienBUS.YeuCauDangNhap();
-        if (ma<=0 || ban<=0) throw new InvalidOperationException("Chọn hóa đơn và bàn muốn sửa.");
-        using (MyConnection kn=new MyConnection())
+        if (ma <= 0 || ban <= 0) throw new InvalidOperationException("Chọn hóa đơn và bàn muốn sửa.");
+        using (MyConnection kn = new MyConnection())
         {
             kn.BatDauGiaoDich();
-            HoaDonDAO hd=new HoaDonDAO(kn);
-            KiemTraDangMo(hd,ma);
-            if (new BanDAO(kn).Khoa(ban).Rows.Count==0) throw new InvalidOperationException("Bàn không còn tồn tại.");
-            if (hd.DemDangMo(ban,ma)>0) throw new InvalidOperationException("Bàn được chọn đang phục vụ hóa đơn khác.");
-            hd.SuaBan(ma,ban); kn.ChapNhanGiaoDich();
-        }
-    }
-    public static void LuuChiTiet(int ma,int mon,int soLuong,string thaoTac)
-    {
-        NhanVienBUS.YeuCauDangNhap();
-        if (ma<=0) throw new InvalidOperationException("Chọn hóa đơn trước.");
-        if (mon<=0) throw new InvalidOperationException("Chọn món trong bảng chi tiết hoặc danh mục trước.");
-        if (thaoTac!="Them" && thaoTac!="Sua" && thaoTac!="Xoa") throw new InvalidOperationException("Thao tác không hợp lệ.");
-        if (thaoTac!="Xoa" && (soLuong<1 || soLuong>99999)) throw new InvalidOperationException("Số lượng phải từ 1 đến 99.999.");
-        using (MyConnection kn=new MyConnection())
-        {
-            kn.BatDauGiaoDich();
-            HoaDonDAO hd=new HoaDonDAO(kn);
-            MonNuocDAO monDao=new MonNuocDAO(kn);
-            KiemTraDangMo(hd,ma);
-            DataTable bang=monDao.Khoa(mon);
-            if (bang.Rows.Count==0) throw new InvalidOperationException("Món không còn tồn tại.");
-            int gia=Convert.ToInt32(bang.Rows[0]["gia"]), ton=Convert.ToInt32(bang.Rows[0]["soluongton"]);
-            int slCu=hd.SoLuong(ma,mon), slMoi=0;
-            if (thaoTac!="Them" && slCu==0) throw new InvalidOperationException("Dòng món đã thay đổi. Hãy tải lại.");
-            if (thaoTac=="Them") slMoi=slCu+soLuong;
-            else if (thaoTac=="Sua") slMoi=soLuong;
-            if (slMoi>99999) throw new InvalidOperationException("Một món có tối đa 99.999 phần trên hóa đơn.");
-            int chenhLech=slMoi-slCu;
-            if (chenhLech>ton) throw new InvalidOperationException(bang.Rows[0]["tenmon"]+": số lượng thêm vượt quá tồn. Còn "+ton+", cần thêm "+chenhLech+".");
-            long tonMoi=(long)ton-chenhLech;
-            if (tonMoi>int.MaxValue) throw new InvalidOperationException("Không thể hoàn hàng vì số lượng tồn vượt giới hạn int.");
-            monDao.CapNhatTon(mon,(int)tonMoi);
-            if (thaoTac=="Them") hd.ThemMon(ma,mon,soLuong,gia);
-            else if (thaoTac=="Sua") hd.SuaMon(ma,mon,soLuong);
-            else hd.XoaMon(ma,mon);
-            long tong=hd.TongChiTiet(ma);
-            if (tong>int.MaxValue) throw new InvalidOperationException("Tổng tiền vượt giới hạn int (2.147.483.647 đ). Hãy giảm số lượng.");
-            hd.CapNhatTong(ma,(int)tong);
+            HoaDonDAO hd = new HoaDonDAO(kn);
+            KiemTraDangMo(hd, ma);
+            if (new BanDAO(kn).KhoaVaLay(ban) == null) throw new InvalidOperationException("Bàn không còn tồn tại.");
+            if (hd.DemDangMo(ban, ma) > 0) throw new InvalidOperationException("Bàn được chọn đang phục vụ hóa đơn khác.");
+            hd.SuaBan(ma, ban);
             kn.ChapNhanGiaoDich();
         }
     }
+
+    public static void LuuChiTiet(int ma, int mon, int soLuong, string thaoTac)
+    {
+        NhanVienBUS.YeuCauDangNhap();
+        if (ma <= 0) throw new InvalidOperationException("Chọn hóa đơn trước.");
+        if (mon <= 0) throw new InvalidOperationException("Chọn món trong bảng chi tiết hoặc danh mục trước.");
+        if (thaoTac != "Them" && thaoTac != "Sua" && thaoTac != "Xoa") throw new InvalidOperationException("Thao tác không hợp lệ.");
+        if (thaoTac != "Xoa" && (soLuong < 1 || soLuong > 99999)) throw new InvalidOperationException("Số lượng phải từ 1 đến 99.999.");
+
+        using (MyConnection kn = new MyConnection())
+        {
+            kn.BatDauGiaoDich();
+            HoaDonDAO hdDao = new HoaDonDAO(kn);
+            MonNuocDAO monDao = new MonNuocDAO(kn);
+
+            HoaDon hd = KiemTraDangMo(hdDao, ma);
+            MonNuoc monObj = monDao.KhoaVaLay(mon);
+            if (monObj == null) throw new InvalidOperationException("Món không còn tồn tại.");
+
+            int slCu = hdDao.SoLuong(ma, mon);
+            if (thaoTac != "Them" && slCu == 0) throw new InvalidOperationException("Dòng món đã thay đổi. Hãy tải lại.");
+
+            int slMoi = thaoTac == "Them" ? slCu + soLuong : thaoTac == "Sua" ? soLuong : 0;
+            if (slMoi > 0)
+            {
+                var chiTietTam = new ChiTietHoaDon(ma, mon, monObj.TenMon, 1, monObj.Gia);
+                chiTietTam.CapNhatSoLuong(slMoi);
+            }
+
+            int chenhLech = slMoi - slCu;
+            if (chenhLech > 0) monObj.GiamTon(chenhLech);
+            else if (chenhLech < 0) monObj.TangTon(-chenhLech);
+
+            monDao.CapNhatTon(monObj);
+            if (thaoTac == "Them") hdDao.ThemMon(ma, mon, soLuong, monObj.Gia);
+            else if (thaoTac == "Sua") hdDao.SuaMon(ma, mon, soLuong);
+            else hdDao.XoaMon(ma, mon);
+
+            hd.ChiTiet = hdDao.ChiTiet(ma);
+            hd.CapNhatTongTien(hd.TinhTongTien());
+            hdDao.CapNhatTong(ma, hd.TongTien);
+            kn.ChapNhanGiaoDich();
+        }
+    }
+
     public static void ThanhToan(int ma)
     {
         NhanVienBUS.YeuCauDangNhap();
-        using (MyConnection kn=new MyConnection())
+        using (MyConnection kn = new MyConnection())
         {
-            kn.BatDauGiaoDich(); HoaDonDAO hd=new HoaDonDAO(kn);
-            KiemTraDangMo(hd,ma);
-            long tong=hd.TongChiTiet(ma);
-            if (tong<=0) throw new InvalidOperationException("Không thể thanh toán hóa đơn chưa có món.");
-            if (tong>int.MaxValue) throw new InvalidOperationException("Tổng tiền vượt giới hạn int.");
-            // Tồn đã trừ lúc gọi món, ở đây chỉ chốt hóa đơn.
-            hd.ThanhToan(ma,(int)tong); kn.ChapNhanGiaoDich();
+            kn.BatDauGiaoDich();
+            HoaDonDAO hdDao = new HoaDonDAO(kn);
+            HoaDon hd = KiemTraDangMo(hdDao, ma);
+            hd.ChiTiet = hdDao.ChiTiet(ma);
+            // Tồn đã trừ lúc gọi món; Entity tự kiểm tra và chốt tổng tiền, trạng thái, thời điểm thanh toán.
+            hd.ChotThanhToan(DateTime.Now);
+            hdDao.ThanhToan(hd);
+            kn.ChapNhanGiaoDich();
         }
     }
+
     public static void Xoa(int ma)
     {
         NhanVienBUS.YeuCauDangNhap();
-        using (MyConnection kn=new MyConnection())
+        using (MyConnection kn = new MyConnection())
         {
-            kn.BatDauGiaoDich(); HoaDonDAO hd=new HoaDonDAO(kn); MonNuocDAO mon=new MonNuocDAO(kn);
-            KiemTraDangMo(hd,ma);
-            DataTable chiTiet=hd.ChiTiet(ma);
-            for (int i=0;i<chiTiet.Rows.Count;i++)
+            kn.BatDauGiaoDich();
+            HoaDonDAO hdDao = new HoaDonDAO(kn);
+            MonNuocDAO monDao = new MonNuocDAO(kn);
+
+            HoaDon hd = KiemTraDangMo(hdDao, ma);
+            hd.ChiTiet = hdDao.ChiTiet(ma);
+            for (int i = 0; i < hd.ChiTiet.Count; i++)
             {
-                int maMon=Convert.ToInt32(chiTiet.Rows[i]["mamon"]);
-                DataTable bang=mon.Khoa(maMon);
-                long tonMoi=Convert.ToInt64(bang.Rows[0]["soluongton"])+Convert.ToInt32(chiTiet.Rows[i]["soluong"]);
-                if (tonMoi>int.MaxValue) throw new InvalidOperationException("Không thể hoàn hàng vì số lượng tồn vượt giới hạn int.");
-                mon.CapNhatTon(maMon,(int)tonMoi);
+                ChiTietHoaDon ct = hd.ChiTiet[i];
+                MonNuoc monObj = monDao.KhoaVaLay(ct.MaMon);
+                monObj.TangTon(ct.SoLuong);
+                monDao.CapNhatTon(monObj);
             }
-            hd.XoaChiTiet(ma); hd.Xoa(ma); kn.ChapNhanGiaoDich();
+            hdDao.XoaChiTiet(ma);
+            hdDao.Xoa(ma);
+            kn.ChapNhanGiaoDich();
         }
     }
 }

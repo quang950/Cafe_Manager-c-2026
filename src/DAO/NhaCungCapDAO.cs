@@ -1,33 +1,54 @@
 using System.Data;
-namespace QuanLyNhaHang.DAO;
+using QuanLyQuanCafe.Entities;
+namespace QuanLyQuanCafe.DAO;
 
 public class NhaCungCapDAO
 {
     private MyConnection ketNoi;
-    public NhaCungCapDAO(MyConnection ketNoi) { this.ketNoi=ketNoi; }
+    public NhaCungCapDAO(MyConnection ketNoi) { this.ketNoi = ketNoi; }
 
-    public DataTable DanhSach()
+    private static NhaCungCap DocDong(DataRow r)
     {
-        return ketNoi.Doc("SELECT mancc,tenncc,sdt,diachi FROM nhacungcap ORDER BY mancc");
+        return new NhaCungCap(
+            Convert.ToInt32(r["mancc"]),
+            r["tenncc"].ToString(),
+            r.Table.Columns.Contains("sdt") ? r["sdt"].ToString() : "",
+            r.Table.Columns.Contains("diachi") ? r["diachi"].ToString() : "");
     }
 
-    public DataTable NhapHang()
+    public List<NhaCungCap> DanhSach()
     {
-        return ketNoi.Doc("SELECT mancc,tenncc FROM nhacungcap ORDER BY tenncc");
+        DataTable bang = ketNoi.Doc("SELECT mancc,tenncc,sdt,diachi FROM nhacungcap ORDER BY mancc");
+        var ketQua = new List<NhaCungCap>(bang.Rows.Count);
+        for (int i = 0; i < bang.Rows.Count; i++) ketQua.Add(DocDong(bang.Rows[i]));
+        return ketQua;
     }
 
-    public void Them(string ten,string sdt,string diaChi)
+    public List<NhaCungCap> NhapHang()
     {
-        ketNoi.Ghi("INSERT INTO nhacungcap (tenncc,sdt,diachi) VALUES (@ten,@sdt,@diaChi)", new string[] {"@ten","@sdt","@diaChi"}, new object[] {ten,sdt,diaChi});
+        DataTable bang = ketNoi.Doc("SELECT mancc,tenncc,sdt,diachi FROM nhacungcap ORDER BY tenncc");
+        var ketQua = new List<NhaCungCap>(bang.Rows.Count);
+        for (int i = 0; i < bang.Rows.Count; i++) ketQua.Add(DocDong(bang.Rows[i]));
+        return ketQua;
     }
 
-    public int Sua(int ma,string ten,string sdt,string diaChi)
+    public void Them(NhaCungCap ncc)
     {
-        return ketNoi.Ghi("UPDATE nhacungcap SET tenncc=@ten,sdt=@sdt,diachi=@diaChi WHERE mancc=@ma", new string[] {"@ma","@ten","@sdt","@diaChi"}, new object[] {ma,ten,sdt,diaChi});
+        ketNoi.Ghi("INSERT INTO nhacungcap (tenncc,sdt,diachi) VALUES (@ten,@sdt,@diaChi)",
+            new string[] { "@ten", "@sdt", "@diaChi" },
+            new object[] { ncc.TenNCC, ncc.Sdt, ncc.DiaChi });
+        ncc.MaNCC = ketNoi.MaVuaThem;
+    }
+
+    public int Sua(NhaCungCap ncc)
+    {
+        return ketNoi.Ghi("UPDATE nhacungcap SET tenncc=@ten,sdt=@sdt,diachi=@diaChi WHERE mancc=@ma",
+            new string[] { "@ma", "@ten", "@sdt", "@diaChi" },
+            new object[] { ncc.MaNCC, ncc.TenNCC, ncc.Sdt, ncc.DiaChi });
     }
 
     public int Xoa(int ma)
     {
-        return ketNoi.Ghi("DELETE FROM nhacungcap WHERE mancc=@ma", new string[] {"@ma"}, new object[] {ma});
+        return ketNoi.Ghi("DELETE FROM nhacungcap WHERE mancc=@ma", new string[] { "@ma" }, new object[] { ma });
     }
 }

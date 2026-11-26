@@ -4,5 +4,4 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
   </PropertyGroup>
-  <ItemGroup><ProjectReference Include="..\DAO\QuanLyNhaHang.DAO.csproj" /></ItemGroup>
 </Project>

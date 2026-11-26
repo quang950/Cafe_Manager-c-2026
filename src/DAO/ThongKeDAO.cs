@@ -1,5 +1,5 @@
 using System.Data;
-namespace QuanLyNhaHang.DAO;
+namespace QuanLyQuanCafe.DAO;
 
 public class ThongKeDAO
 {

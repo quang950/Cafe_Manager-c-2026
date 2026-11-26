@@ -1,4 +1,4 @@
-namespace QuanLyNhaHang;
+namespace QuanLyQuanCafe;
 
 partial class FrmNhaCungCap
 {
@@ -39,7 +39,7 @@ partial class FrmNhaCungCap
         BackColor = Color.FromArgb(245, 247, 250);
         ForeColor = Color.FromArgb(30, 45, 55);
         StartPosition = FormStartPosition.CenterParent;
-        Text="Nhà cung cấp • Bếp Nhà";
+        Text="Nhà cung cấp • Quán Cafe";
         ClientSize=new Size(1120,710);
         MinimumSize=new Size(1000,730);
         tieuDe = new Label();

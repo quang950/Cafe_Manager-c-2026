@@ -5,11 +5,14 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
-    <RootNamespace>QuanLyNhaHang</RootNamespace>
-    <AssemblyName>QuanLyNhaHang</AssemblyName>
+    <RootNamespace>QuanLyQuanCafe</RootNamespace>
+    <AssemblyName>QuanLyQuanCafe</AssemblyName>
     <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
   </PropertyGroup>
-  <ItemGroup><ProjectReference Include="..\BUS\QuanLyNhaHang.BUS.csproj" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BUS\QuanLyQuanCafe.BUS.csproj" />
+    <ProjectReference Include="..\Entities\QuanLyQuanCafe.Entities.csproj" />
+  </ItemGroup>
   <ItemGroup>
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>

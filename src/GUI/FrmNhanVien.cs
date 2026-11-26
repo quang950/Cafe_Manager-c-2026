@@ -1,6 +1,6 @@
-using QuanLyNhaHang.BUS;
-using System.Data;
-namespace QuanLyNhaHang;
+using QuanLyQuanCafe.BUS;
+using QuanLyQuanCafe.Entities;
+namespace QuanLyQuanCafe;
 
 public partial class FrmNhanVien : Form
 {
@@ -41,12 +41,12 @@ public partial class FrmNhanVien : Form
     private void dgvDuLieu_SelectionChanged(object sender, EventArgs e)
     {
         if (dgvDuLieu.SelectedRows.Count==0) return;
-        DataGridViewRow dong=dgvDuLieu.SelectedRows[0];
-        maDangChon=Convert.ToInt32(dong.Cells["manv"].Value);
-        txthoten.Text=dong.Cells["hoten"].Value.ToString();
-        txtsdt.Text=dong.Cells["sdt"].Value.ToString();
-        txttendangnhap.Text=dong.Cells["tendangnhap"].Value.ToString();
-        txtvaitro.Text=dong.Cells["vaitro"].Value.ToString();
+        if (dgvDuLieu.SelectedRows[0].DataBoundItem is not NhanVien nv) return;
+        maDangChon=nv.MaNV;
+        txthoten.Text=nv.HoTen;
+        txtsdt.Text=nv.Sdt;
+        txttendangnhap.Text=nv.TenDangNhap;
+        txtvaitro.Text=nv.VaiTroHienThi;
         txtmatkhau.Clear();
         txtmatkhau.Enabled=false;
     }

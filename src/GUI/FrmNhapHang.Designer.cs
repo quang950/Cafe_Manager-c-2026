@@ -1,4 +1,4 @@
-namespace QuanLyNhaHang;
+namespace QuanLyQuanCafe;
 partial class FrmNhapHang
 {
     private System.ComponentModel.IContainer components = null;
@@ -52,7 +52,7 @@ partial class FrmNhapHang
         Font = new Font("Segoe UI",10F);
         BackColor = Color.FromArgb(245,247,250);
         ForeColor = Color.FromArgb(30,45,55);
-        Text = "Nhập hàng • Quản lý nhà hàng";
+        Text = "Nhập hàng • Quản lý quán cà phê";
         ClientSize = new Size(1280,710);
         MinimumSize = new Size(1250,730);
         StartPosition = FormStartPosition.CenterParent;

@@ -4,7 +4,7 @@ using System.Globalization;
 using PdfSharp.Pdf;
 using PdfSharp.Drawing;
 using PdfSharp.Fonts;
-namespace QuanLyNhaHang.DAO;
+namespace QuanLyQuanCafe.DAO;
 
 public static class BaoCaoDAO
 {
@@ -63,7 +63,7 @@ public static class BaoCaoDAO
         {
             using (PdfDocument pdf=new PdfDocument())
             {
-                pdf.Info.Title=tieuDe; pdf.Info.Author="Quản lý nhà hàng";
+                pdf.Info.Title=tieuDe; pdf.Info.Author="Quản lý quán cà phê";
                 XFont chu=new XFont("Arial",10,XFontStyleEx.Regular),dam=new XFont("Arial",10,XFontStyleEx.Bold),lon=new XFont("Arial",18,XFontStyleEx.Bold);
                 double[] rong=new double[tiLe.Length]; string[] headers=new string[bang.Columns.Count];
                 for (int j=0;j<headers.Length;j++) headers[j]=bang.Columns[j].ColumnName;

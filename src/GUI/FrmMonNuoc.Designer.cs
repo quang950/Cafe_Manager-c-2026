@@ -1,4 +1,4 @@
-namespace QuanLyNhaHang;
+namespace QuanLyQuanCafe;
 
 partial class FrmMonNuoc
 {
@@ -45,7 +45,7 @@ partial class FrmMonNuoc
         BackColor = Color.FromArgb(245, 247, 250);
         ForeColor = Color.FromArgb(30, 45, 55);
         StartPosition = FormStartPosition.CenterParent;
-        Text="Món ăn / Nước uống • Bếp Nhà";
+        Text="Món ăn / Nước uống • Quán Cafe";
         ClientSize=new Size(1120,710);
         MinimumSize=new Size(1000,730);
         tieuDe = new Label();
@@ -241,7 +241,7 @@ partial class FrmMonNuoc
         dgvDuLieu.Columns.Add(controlTuDong7);
         controlTuDong8 = new DataGridViewTextBoxColumn();
         controlTuDong8.Name = "loai";
-        controlTuDong8.DataPropertyName = "loai";
+        controlTuDong8.DataPropertyName = "LoaiHienThi";
         controlTuDong8.HeaderText = "Loại";
         dgvDuLieu.Columns.Add(controlTuDong8);
         controlTuDong9 = new DataGridViewTextBoxColumn();

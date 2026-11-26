@@ -1,6 +1,6 @@
 using System.Data;
-using QuanLyNhaHang.DAO;
-namespace QuanLyNhaHang.BUS;
+using QuanLyQuanCafe.DAO;
+namespace QuanLyQuanCafe.BUS;
 
 public static class ThongKeBUS
 {

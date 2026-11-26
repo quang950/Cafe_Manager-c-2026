@@ -1,5 +1,5 @@
-using QuanLyNhaHang.BUS;
-namespace QuanLyNhaHang;
+using QuanLyQuanCafe.BUS;
+namespace QuanLyQuanCafe;
 
 internal static class Program
 {

@@ -1,4 +1,4 @@
-namespace QuanLyNhaHang;
+namespace QuanLyQuanCafe;
 
 partial class FrmThongKe
 {
@@ -59,7 +59,7 @@ partial class FrmThongKe
         BackColor = Color.FromArgb(245, 247, 250);
         ForeColor = Color.FromArgb(30, 45, 55);
         StartPosition = FormStartPosition.CenterParent;
-        Text="Thống kê • Bếp Nhà";
+        Text="Thống kê • Quán Cafe";
         ClientSize=new Size(1150,690);
         MinimumSize=new Size(1166,720);
         header = new Label();

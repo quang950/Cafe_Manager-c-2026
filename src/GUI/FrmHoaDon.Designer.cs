@@ -1,4 +1,4 @@
-namespace QuanLyNhaHang;
+namespace QuanLyQuanCafe;
 
 partial class FrmHoaDon
 {
@@ -45,7 +45,7 @@ partial class FrmHoaDon
         BackColor = Color.FromArgb(245, 247, 250);
         ForeColor = Color.FromArgb(30, 45, 55);
         StartPosition = FormStartPosition.CenterParent;
-        Text="Gọi món & Hóa đơn • Bếp Nhà";
+        Text="Gọi món & Hóa đơn • Quán Cafe";
         ClientSize=new Size(1280,710);
         MinimumSize=new Size(1180,730);
         header = new Label();
@@ -163,7 +163,7 @@ partial class FrmHoaDon
         dgvHoaDon.Columns.Add(controlTuDong5);
         controlTuDong6 = new DataGridViewTextBoxColumn();
         controlTuDong6.Name = "trangthai";
-        controlTuDong6.DataPropertyName = "trangthai";
+        controlTuDong6.DataPropertyName = "TrangThaiHienThi";
         controlTuDong6.HeaderText = "Trạng thái";
         controlTuDong6.FillWeight = 130;
         dgvHoaDon.Columns.Add(controlTuDong6);

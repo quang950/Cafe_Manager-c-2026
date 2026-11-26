@@ -1,6 +1,7 @@
 using System.Data;
-using QuanLyNhaHang.DAO;
-namespace QuanLyNhaHang.BUS;
+using QuanLyQuanCafe.DAO;
+using QuanLyQuanCafe.Entities;
+namespace QuanLyQuanCafe.BUS;
 
 public static class BaoCaoBUS
 {
@@ -38,13 +39,15 @@ public static class BaoCaoBUS
         catch(IOException ex) { throw new InvalidOperationException("Không ghi được PDF. Hãy đóng file đang mở và thử lại.",ex); }
         catch(UnauthorizedAccessException ex) { throw new InvalidOperationException("Không có quyền ghi file tại thư mục này.",ex); }
     }
-    public static void HoaDonPdf(string path,int ma)
+    public static void HoaDonPdf(string path, int ma)
     {
-        DataTable hd=HoaDonBUS.ThongTin(ma),ct=HoaDonBUS.ChiTiet(ma);
-        if(hd.Rows.Count==0) throw new InvalidOperationException("Chọn hóa đơn trước khi xuất PDF.");
-        DataTable b=new DataTable(); b.Columns.Add("Tên món / nước"); b.Columns.Add("Số lượng",typeof(long)); b.Columns.Add("Đơn giá (đ)",typeof(long)); b.Columns.Add("Thành tiền (đ)",typeof(long));
-        for(int i=0;i<ct.Rows.Count;i++) b.Rows.Add(ct.Rows[i]["tenmon"],ct.Rows[i]["soluong"],ct.Rows[i]["dongia"],ct.Rows[i]["thanhtien"]);
-        DataRow h=hd.Rows[0];
-        XuatPdf(path,h["trangthai"].ToString()=="Chưa thanh toán"?"Hóa đơn tạm tính":"Hóa đơn thanh toán","Mã hóa đơn: "+ma+" | "+h["tenban"]+" | Nhân viên: "+h["hoten"]+"\nNgày lập: "+Convert.ToDateTime(h["ngaylap"]).ToString("dd/MM/yyyy HH:mm"),b,"Tổng tiền: "+Convert.ToInt64(h["tongtien"]).ToString("N0")+" đ | "+h["trangthai"]);
+        HoaDon hd = HoaDonBUS.ThongTin(ma);
+        if (hd == null) throw new InvalidOperationException("Chọn hóa đơn trước khi xuất PDF.");
+        List<ChiTietHoaDon> ct = HoaDonBUS.ChiTiet(ma);
+        DataTable b = new DataTable(); b.Columns.Add("Tên món / nước"); b.Columns.Add("Số lượng", typeof(long)); b.Columns.Add("Đơn giá (đ)", typeof(long)); b.Columns.Add("Thành tiền (đ)", typeof(long));
+        for (int i = 0; i < ct.Count; i++) b.Rows.Add(ct[i].TenMon, ct[i].SoLuong, ct[i].DonGia, ct[i].ThanhTien);
+        XuatPdf(path, hd.DangMo() ? "Hóa đơn tạm tính" : "Hóa đơn thanh toán",
+            "Mã hóa đơn: " + ma + " | " + hd.TenBan + " | Nhân viên: " + hd.HoTen + "\nNgày lập: " + hd.NgayLap.ToString("dd/MM/yyyy HH:mm"),
+            b, "Tổng tiền: " + hd.TongTien.ToString("N0") + " đ | " + hd.TrangThaiHienThi);
     }
 }

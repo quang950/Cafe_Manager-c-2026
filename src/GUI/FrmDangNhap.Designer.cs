@@ -1,4 +1,4 @@
-namespace QuanLyNhaHang;
+namespace QuanLyQuanCafe;
 
 partial class FrmDangNhap
 {
@@ -64,7 +64,7 @@ partial class FrmDangNhap
         controlTuDong1.Name = "controlTuDong1";
         controlTuDong1.Size = new Size(295, 162);
         controlTuDong1.TabIndex = 0;
-        controlTuDong1.Text = "\r\n NKDTrung\r\nRestaurant\r\n";
+        controlTuDong1.Text = "\r\n NKDTrung\r\n  Coffee\r\n";
         controlTuDong1.UseMnemonic = false;
         // 
         // tieuDe
@@ -159,7 +159,7 @@ partial class FrmDangNhap
         MaximizeBox = false;
         Name = "FrmDangNhap";
         StartPosition = FormStartPosition.CenterParent;
-        Text = "Đăng nhập • Quản lý nhà hàng";
+        Text = "Đăng nhập • Quản lý quán cà phê";
         trai.ResumeLayout(false);
         trai.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
