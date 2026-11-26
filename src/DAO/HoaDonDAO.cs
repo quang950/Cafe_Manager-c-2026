@@ -109,12 +109,6 @@ public class HoaDonDAO
             new string[] { "@ma", "@mon" }, new object[] { ma, mon });
     }
 
-    public void CapNhatTong(int ma, long tong)
-    {
-        ketNoi.Ghi("UPDATE hoadon SET tongtien=@tong WHERE mahd=@ma",
-            new string[] { "@ma", "@tong" }, new object[] { ma, (int)tong });
-    }
-
     public void ThanhToan(HoaDon hd)
     {
         ketNoi.Ghi("UPDATE hoadon SET tongtien=@tong,trangthai=@tt,ngaythanhtoan=@ngay WHERE mahd=@ma",

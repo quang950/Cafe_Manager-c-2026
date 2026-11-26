@@ -110,8 +110,8 @@ public static class HoaDonBUS
             else hdDao.XoaMon(ma, mon);
 
             hd.ChiTiet = hdDao.ChiTiet(ma);
-            hd.CapNhatTongTien(hd.TinhTongTien());
-            hdDao.CapNhatTong(ma, hd.TongTien);
+            if (hd.TinhTongTien() > int.MaxValue)
+                throw new InvalidOperationException("Tổng tiền vượt giới hạn int (2.147.483.647 đ). Hãy giảm số lượng.");
             kn.ChapNhanGiaoDich();
         }
     }

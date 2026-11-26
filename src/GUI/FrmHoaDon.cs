@@ -54,6 +54,7 @@ public partial class FrmHoaDon : Form
         try
         {
             HoaDon hd = HoaDonBUS.ThongTin(maHoaDon);
+            List<ChiTietHoaDon> dsChiTiet = HoaDonBUS.ChiTiet(maHoaDon);
             bool duocSua = hd != null && hd.DangMo();
             btnThemMon.Enabled = duocSua; btnSuaMon.Enabled = duocSua; btnXoaMon.Enabled = duocSua;
             btnThanhToan.Enabled = duocSua; btnXoaHoaDon.Enabled = duocSua; btnSuaBan.Enabled = duocSua;
@@ -62,12 +63,14 @@ public partial class FrmHoaDon : Form
             { lblHoaDon.Text = "Chọn một hóa đơn bên trái hoặc chọn bàn để mở hóa đơn."; lblTong.Text = "TỔNG: 0 đ"; }
             else
             {
+                hd.ChiTiet = dsChiTiet;
+                long tongHienThi = hd.DangMo() ? hd.TinhTongTien() : hd.TongTien;
                 cboBan.SelectedValue = hd.MaBan;
                 lblHoaDon.Text = "HĐ #" + maHoaDon + "  •  " + hd.TenBan + "  •  " + hd.TrangThaiHienThi + "\nNhân viên: " + hd.HoTen + "  |  Lập: " + hd.NgayLap.ToString("dd/MM/yyyy HH:mm");
                 if (hd.NgayThanhToan.HasValue) lblHoaDon.Text += "\nThanh toán: " + hd.NgayThanhToan.Value.ToString("dd/MM/yyyy HH:mm");
-                lblTong.Text = "TỔNG: " + hd.TongTien.ToString("N0") + " đ";
+                lblTong.Text = "TỔNG: " + tongHienThi.ToString("N0") + " đ";
             }
-            dgvChiTiet.DataSource = HoaDonBUS.ChiTiet(maHoaDon);
+            dgvChiTiet.DataSource = dsChiTiet;
             dgvChiTiet.ClearSelection();
             maMonDangChon = 0;
             numSoLuong.Value = 1;
@@ -119,7 +122,7 @@ public partial class FrmHoaDon : Form
         try
         {
             HoaDonBUS.LuuChiTiet(maHoaDon, mon, Convert.ToInt32(numSoLuong.Value), thaoTac);
-            TaiDanhMuc(); TaiHoaDon(maHoaDon); lblTrangThai.Text = "Đã cập nhật chi tiết, tổng tiền và số lượng tồn.";
+            TaiDanhMuc(); TaiHoaDon(maHoaDon); lblTrangThai.Text = "Đã cập nhật chi tiết và số lượng tồn.";
         }
         catch (InvalidOperationException ex) { lblTrangThai.Text = ex.Message; }
     }

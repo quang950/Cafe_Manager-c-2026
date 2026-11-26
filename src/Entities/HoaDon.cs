@@ -43,13 +43,6 @@ public class HoaDon
         return tong;
     }
 
-    public void CapNhatTongTien(long tongMoi)
-    {
-        if (tongMoi < 0 || tongMoi > int.MaxValue)
-            throw new InvalidOperationException("Tổng tiền vượt giới hạn int (2.147.483.647 đ). Hãy giảm số lượng.");
-        TongTien = tongMoi;
-    }
-
     public void ChotThanhToan(DateTime thoiDiem)
     {
         if (!DangMo())
